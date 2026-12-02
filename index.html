@@ -19,7 +19,7 @@
     <style>
         :root {
             color-scheme: light;
-            --bg: #fbfaf7;
+            --bg: #fbfbfa;
             --ink: #1b1a18;
             --ink-2: #57544e;
             --ink-3: #8b877f;
@@ -31,7 +31,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { font-size: 16px; background: var(--bg); }
+        html { font-size: 15px; background: var(--bg); }
 
         body {
             font-family: var(--sans);
@@ -59,7 +59,7 @@
             display: flex;
             align-items: center;
             gap: 28px;
-            margin-bottom: 64px;
+            margin-bottom: 48px;
         }
         .profile-img {
             width: 112px;
@@ -70,14 +70,14 @@
         }
         header h1 {
             font-family: var(--serif);
-            font-size: 2.3rem;
+            font-size: 1.9rem;
             font-weight: 500;
             line-height: 1.1;
             letter-spacing: -0.015em;
             margin-bottom: 10px;
         }
         .bio-intro {
-            font-size: 1rem;
+            font-size: 0.86rem;
             color: var(--ink-2);
             line-height: 1.55;
         }
@@ -86,7 +86,7 @@
             flex-wrap: wrap;
             gap: 4px 20px;
             margin-top: 12px;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: var(--ink-2);
         }
 
@@ -152,13 +152,11 @@
         /* ── Publications ── */
         #sec-pub .item { margin-bottom: 32px; }
         #sec-pub .item:last-child { margin-bottom: 0; }
-        #sec-pub .item-flex { gap: 22px; }
+        #sec-pub .item-flex { gap: 28px; align-items: center; }
 
         .pub-figure {
-            width: 120px;
-            height: 120px;
-            background: #fff;
-            border: 1px solid #dcd7cd;
+            width: 200px;
+            height: 128px;
             border-radius: 3px;
             flex-shrink: 0;
             overflow: hidden;
@@ -166,7 +164,8 @@
             align-items: center;
             justify-content: center;
         }
-        .pub-figure img { width: 170%; height: 170%; object-fit: contain; }
+        /* multiply melts the figures' white backgrounds into the page colour, so no frame is needed */
+        .pub-figure img { width: 170%; height: 170%; object-fit: contain; mix-blend-mode: multiply; }
         .pub-figure img.no-zoom { width: 100%; height: 100%; }
         .pub-figure.left { justify-content: flex-start; }
         .pub-figure.left img { width: 340%; height: 340%; object-position: left; }
@@ -178,12 +177,14 @@
             letter-spacing: -0.005em;
             margin-bottom: 5px;
         }
-        .pub-authors { font-size: 0.93rem; color: #75716a; }
-        .highlight-author { color: var(--ink); font-weight: 600; }
+        /* Prefer breaking the title before this phrase; falls back to normal wrapping when it does not fit */
+        .title-tail { display: inline-block; }
+        .pub-authors { font-size: 0.86rem; color: #66625b; }
+        .highlight-author { color: var(--ink); font-weight: 700; }
         .pub-venue {
             font-style: italic;
-            font-size: 0.9rem;
-            color: var(--ink-3);
+            font-size: 0.86rem;
+            color: #78746c;
             margin-top: 2px;
         }
         .pub-venue strong { font-weight: 700; color: var(--ink); }
@@ -243,14 +244,15 @@
 
         @media (max-width: 600px) {
             body { padding: 48px 20px 40px; }
-            header { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 48px; }
+            header { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 36px; }
             .profile-img { width: 88px; height: 88px; }
-            header h1 { font-size: 2rem; }
+            header h1 { font-size: 1.7rem; }
             .item-header { flex-direction: column; gap: 0; }
             .award-item { grid-template-columns: 1fr; }
             .award-group { display: block; }
             .award-group h3 { padding-top: 0; margin-bottom: 2px; }
-            #sec-pub .item-flex { flex-direction: column; gap: 12px; }
+            #sec-pub .item-flex { flex-direction: column; gap: 12px; align-items: stretch; }
+            .title-tail { display: inline; }
             .pub-figure { width: 100%; height: auto; aspect-ratio: 16 / 9; }
             .pub-figure img, .pub-figure.left img { width: 100%; height: 100%; object-position: center; }
             .inst-logo { width: 34px; height: 34px; }
@@ -267,8 +269,9 @@
         <div>
             <h1>Kangmin Seo</h1>
             <p class="bio-intro">
-                M.S. student at <a href="https://sites.google.com/site/vclabskku" target="_blank">Visual Computing Lab, SKKU</a>,
-                focusing on efficient and robust 3D vision.
+                I am a Master's student at the <a href="https://sites.google.com/site/vclabskku" target="_blank">Visual Computing Lab @ SKKU</a>,
+                advised by <a href="https://sites.google.com/site/jaepilheo" target="_blank">Prof.&nbsp;Jae&#8209;Pil&nbsp;Heo</a>.<br>
+                I work on 3D vision and spatial intelligence.
             </p>
             <div class="contact-info">
                 <span>Suwon, South Korea</span>
@@ -287,7 +290,7 @@
             <div class="item-flex">
                 <div class="pub-figure"><img class="no-zoom" src="assets/images/figure_DistractorFreeFF3DGS.png" alt="Distractor-Free Feed-Forward 3DGS figure"></div>
                 <div class="item-content">
-                    <div class="pub-title">Per-View Gaussian Predictions Enable Training-Free Distractor Filtering in Feed-Forward 3DGS</div>
+                    <div class="pub-title">Per-View Gaussian Predictions Enable Training-Free Distractor Filtering <span class="title-tail">in Feed-Forward 3DGS</span></div>
                     <div class="pub-authors">
                         <span class="highlight-author">Kangmin&nbsp;Seo</span>, Jae&#8209;Pil&nbsp;Heo
                     </div>
@@ -301,7 +304,20 @@
 
         <div class="item">
             <div class="item-flex">
-                <div class="pub-figure"><img src="assets/images/figure_FlatMinGS.png" alt="FlatMinGS figure"></div>
+                <div class="pub-figure"><img class="no-zoom" src="assets/images/figure_PathCLIP.png" alt="PathCLIP figure"></div>
+                <div class="item-content">
+                    <div class="pub-title">PathCLIP: Decomposing and Aggregating Computational Paths <span class="title-tail">for Training-Free Open-Vocabulary Semantic Segmentation</span></div>
+                    <div class="pub-authors">
+                        ByeongCheol&nbsp;Lee, Sangeek&nbsp;Hyun, <span class="highlight-author">Kangmin&nbsp;Seo</span>, Jae&#8209;Pil&nbsp;Heo
+                    </div>
+                    <div class="pub-venue">AAAI Conference on Artificial Intelligence (<strong>AAAI</strong>), 2027</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="item-flex">
+                <div class="pub-figure"><img class="no-zoom" src="assets/images/thumb_FlatMinGS.png" alt="FlatMinGS figure"></div>
                 <div class="item-content">
                     <div class="pub-title">Improving Sparse-View 3DGS Generalization via Flat Minima Optimization</div>
                     <div class="pub-authors">
@@ -319,7 +335,7 @@
 
         <div class="item">
             <div class="item-flex">
-                <div class="pub-figure left"><img src="assets/images/figure_PDF-GS.png" alt="PDF-GS figure"></div>
+                <div class="pub-figure"><img class="no-zoom" src="assets/images/thumb_PDF-GS.png" alt="PDF-GS figure"></div>
                 <div class="item-content">
                     <div class="pub-title">PDF-GS: Progressive Distractor Filtering for Robust 3D Gaussian Splatting</div>
                     <div class="pub-authors">
@@ -337,7 +353,7 @@
 
         <div class="item">
             <div class="item-flex">
-                <div class="pub-figure"><img src="assets/images/figure_DFFSplat.png" alt="DFFSplat figure"></div>
+                <div class="pub-figure"><img class="no-zoom" src="assets/images/figure_DFFSplat.png" alt="DFFSplat figure"></div>
                 <div class="item-content">
                     <div class="pub-title">Diffusion Feature Field for Text-based 3D Editing with Gaussian Splatting</div>
                     <div class="pub-authors">
@@ -368,7 +384,7 @@
                     <div class="item-subtitle">
                         M.S. Student (Advisor: <a href="https://sites.google.com/site/jaepilheo" target="_blank">Prof. Jae-Pil Heo</a>), Suwon, Korea
                     </div>
-                    <div class="item-desc">Researching 3D computer vision, with a focus on efficient and robust 3D Gaussian Splatting.</div>
+                    <div class="item-desc">Researching 3D vision, with a focus on 3D Gaussian Splatting.</div>
                 </div>
             </div>
         </div>
