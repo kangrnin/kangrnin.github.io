@@ -21,8 +21,8 @@
             color-scheme: light;
             --bg: #fbfbfa;
             --ink: #1b1a18;
-            --ink-2: #57544e;
-            --ink-3: #8b877f;
+            --ink-2: #524f4a;
+            --ink-3: #847f78;
             --rule: #e3dfd6;
             --accent: #1d4f7a;
             --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -36,6 +36,7 @@
         body {
             font-family: var(--sans);
             color: var(--ink);
+            font-weight: 450;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
@@ -150,7 +151,7 @@
         }
 
         /* ── Publications ── */
-        #sec-pub .item { margin-bottom: 32px; }
+        #sec-pub .item { margin-bottom: 28px; }
         #sec-pub .item:last-child { margin-bottom: 0; }
         #sec-pub .item-flex { gap: 28px; align-items: center; }
 
@@ -179,12 +180,12 @@
         }
         /* Prefer breaking the title before this phrase; falls back to normal wrapping when it does not fit */
         .title-tail { display: inline-block; }
-        .pub-authors { font-size: 0.86rem; color: #66625b; }
+        .pub-authors { font-size: 0.86rem; color: #615d56; }
         .highlight-author { color: var(--ink); font-weight: 700; }
         .pub-venue {
             font-style: italic;
             font-size: 0.86rem;
-            color: #78746c;
+            color: #737068;
             margin-top: 2px;
         }
         .pub-venue strong { font-weight: 700; color: var(--ink); }
@@ -288,13 +289,39 @@
 
         <div class="item">
             <div class="item-flex">
+                <div class="pub-figure"><img class="no-zoom" src="assets/images/figure_CorrPretrain.png" alt="Correspondence pretraining figure"></div>
+                <div class="item-content">
+                    <div class="pub-title">Pretraining Correspondence Matching Without Images for 3D Vision</div>
+                    <div class="pub-authors">
+                        <span class="highlight-author">Kangmin&nbsp;Seo</span>, Miso&nbsp;Lee, MinKyu&nbsp;Lee, Jae&#8209;Pil&nbsp;Heo
+                    </div>
+                    <div class="pub-venue">Under Review</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="item-flex">
+                <div class="pub-figure"><img class="no-zoom" src="assets/images/figure_RwR.png" alt="RwR figure"></div>
+                <div class="item-content">
+                    <div class="pub-title">RwR: Reconstructing High-Resolution Features without Reconstruction Loss</div>
+                    <div class="pub-authors">
+                        MinKyu&nbsp;Lee, Eunseo&nbsp;Koh, <span class="highlight-author">Kangmin&nbsp;Seo</span>, Hyun&#8209;Cheol&nbsp;Kim, Hyon&#8209;Gon&nbsp;Choo, Jae&#8209;Pil&nbsp;Heo
+                    </div>
+                    <div class="pub-venue">Under Review</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="item-flex">
                 <div class="pub-figure"><img class="no-zoom" src="assets/images/figure_DistractorFreeFF3DGS.png" alt="Distractor-Free Feed-Forward 3DGS figure"></div>
                 <div class="item-content">
                     <div class="pub-title">Per-View Gaussian Predictions Enable Training-Free Distractor Filtering <span class="title-tail">in Feed-Forward 3DGS</span></div>
                     <div class="pub-authors">
                         <span class="highlight-author">Kangmin&nbsp;Seo</span>, Jae&#8209;Pil&nbsp;Heo
                     </div>
-                    <div class="pub-venue">Preprint</div>
+                    <div class="pub-venue">Under Review</div>
                     <div class="pub-links">
                         <a href="https://arxiv.org/abs/2608.26951" target="_blank">arXiv</a>
                     </div>
